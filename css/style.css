@@ -2025,30 +2025,96 @@ body {
    ========================================================= */
 
 @media print {
-  body {
-    background: #ffffff;
+  @page {
+    margin: 10mm;
   }
 
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  audio,
   .no-print {
     display: none !important;
   }
 
   .main-invitation {
     display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     opacity: 1 !important;
   }
 
   .details-section {
-    padding: 0;
-    background: #ffffff;
-    border-top: none;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 22mm 0 0 !important;
+    background: #ffffff !important;
+    border-top: none !important;
+    overflow: visible !important;
   }
 
-  .keepsake-card {
-    box-shadow: none;
-    margin-top: 2rem;
+  .details-section > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .keepsake-card,
+  .keepsake-card--inline {
+    width: 100% !important;
+    max-width: 460px !important;
+    margin: 0 auto !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
     opacity: 1 !important;
     transform: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .keepsake-inner {
+    padding: 1.75rem 1.25rem !important;
+    text-align: center !important;
+  }
+
+  .keepsake-name {
+    font-size: 1.85rem !important;
+  }
+
+  .keepsake-parents,
+  .keepsake-house,
+  .keepsake-venue {
+    font-size: 0.9rem !important;
+  }
+
+  .keepsake-datetime {
+    font-size: 1.08rem !important;
+  }
+
+  .keepsake-venue.location-inline-row {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-inline: auto !important;
+    text-align: center !important;
   }
 
   .sr,
