@@ -63,6 +63,11 @@
       </svg>
     </div>
 
+    <div class="ambient-opening-dust" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
     <div class="opening-container">
       <div class="portal-light" aria-hidden="true"></div>
 
@@ -122,9 +127,11 @@
        MAIN SINGLE-PAGE STORY INVITATION (REVEALED ON OPEN)
        ========================================================= -->
   <main id="main-invitation" class="main-invitation" tabindex="-1" hidden>
+    <!-- Single reusable ambient canvas for drifting petals, gold dust & edge star sparkles -->
+    <canvas id="ambient-canvas" class="ambient-canvas no-print" aria-hidden="true"></canvas>
 
     <!-- 2. ISLAMIC WELCOME -->
-    <section id="islamic-welcome" class="section welcome-section no-print" aria-labelledby="welcome-heading">
+    <section id="islamic-welcome" class="section welcome-section no-print" data-ambient="welcome" aria-labelledby="welcome-heading">
       <div class="parallax-layer welcome-watermark" data-parallax="0.06" aria-hidden="true">
         <svg class="geometric-tile" width="100%" height="100%">
           <defs>
@@ -140,38 +147,51 @@
       </div>
 
       <div class="container">
-        <div class="welcome-card">
+        <div class="welcome-card hero-fade" style="--hero-delay: 0ms;">
+          <div class="welcome-corner welcome-corner--tl" aria-hidden="true"></div>
+          <div class="welcome-corner welcome-corner--tr" aria-hidden="true"></div>
+          <div class="welcome-corner welcome-corner--bl" aria-hidden="true"></div>
+          <div class="welcome-corner welcome-corner--br" aria-hidden="true"></div>
+
           <h2 id="welcome-heading" class="visually-hidden">Islamic Welcome &amp; Greeting</h2>
 
-          <div class="welcome-ornament hero-anim" style="--hero-delay: 60ms;" aria-hidden="true">
-            <svg viewBox="0 0 180 32" class="welcome-ornament-svg">
-              <line x1="0" y1="16" x2="66" y2="16" stroke="currentColor" stroke-width="1" opacity="0.55"/>
-              <polygon points="90,3 94,12 103,16 94,20 90,29 86,20 77,16 86,12" fill="none" stroke="currentColor" stroke-width="1.2"/>
-              <circle cx="90" cy="16" r="2.2" fill="currentColor"/>
-              <line x1="114" y1="16" x2="180" y2="16" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+          <div class="welcome-ornament hero-fade" style="--hero-delay: 160ms;" aria-hidden="true">
+            <svg viewBox="0 0 220 42" class="welcome-ornament-svg">
+              <path d="M12 32 Q66 32 110 10 Q154 32 208 32" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+              <path d="M52 32 Q84 32 110 20 Q136 32 168 32" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+              <polygon points="110,4 114,13 123,17 114,21 110,30 106,21 97,17 106,13" fill="none" stroke="currentColor" stroke-width="1.15"/>
+              <circle cx="110" cy="17" r="2" fill="currentColor"/>
             </svg>
           </div>
 
-          <p class="welcome-arabic hero-anim" style="--hero-delay: 140ms;" dir="rtl" lang="ar">
-            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+          <p class="welcome-arabic hero-fade" style="--hero-delay: 300ms;" dir="rtl" lang="ar">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </p>
-          <p class="welcome-translit hero-anim" style="--hero-delay: 220ms;">Bismillahir Rahmanir Raheem</p>
-          <p class="welcome-meaning hero-anim" style="--hero-delay: 280ms;">In the name of Allah, the Most Gracious, the Most Merciful</p>
+          <p class="welcome-meaning hero-fade" style="--hero-delay: 660ms;">
+            In the name of Allah, the Most Gracious, the Most Merciful.
+          </p>
 
-          <div class="welcome-divider hero-anim" style="--hero-delay: 360ms;" aria-hidden="true">
+          <div class="welcome-divider hero-fade" style="--hero-delay: 420ms;" aria-hidden="true">
             <span class="ornament-bridge-line"></span>
             <span class="ornament-bridge-star">&#10022;</span>
             <span class="ornament-bridge-line ornament-bridge-line--right"></span>
           </div>
 
-          <p class="welcome-salam-arabic hero-anim" style="--hero-delay: 440ms;" dir="rtl" lang="ar">
-            ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
+          <p class="welcome-salam-arabic hero-anim" style="--hero-delay: 480ms;" dir="rtl" lang="ar">
+            السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
           </p>
-          <p class="welcome-translit hero-anim" style="--hero-delay: 520ms;">Assalamu Alaikum wa Rahmatullahi wa Barakatuh</p>
-          <p class="welcome-meaning hero-anim" style="--hero-delay: 580ms;">Peace, mercy, and blessings of Allah be upon you</p>
+          <p class="welcome-meaning hero-fade" style="--hero-delay: 780ms;">
+            Peace be upon you, and the mercy of Allah and His blessings.
+          </p>
+
+          <div class="welcome-rule hero-fade" style="--hero-delay: 860ms;" aria-hidden="true"></div>
+
+          <p class="welcome-message hero-anim" style="--hero-delay: 960ms;">
+            With the blessings of Allah, we warmly welcome you to celebrate the wedding of <span class="welcome-couple">Nishad &amp; Rafna</span>.
+          </p>
         </div>
 
-        <div class="hero-scroll-indicator hero-anim" style="--hero-delay: 760ms;" aria-hidden="true">
+        <div class="hero-scroll-indicator hero-fade" style="--hero-delay: 1140ms;" aria-hidden="true">
           <span class="hero-scroll-text">Scroll</span>
           <div class="hero-scroll-track">
             <div class="hero-scroll-thumb"></div>
@@ -190,7 +210,7 @@
     </div>
 
     <!-- 3. MAIN WEDDING INVITATION -->
-    <section id="invitation-hero" class="section hero-section no-print" aria-labelledby="invitation-heading">
+    <section id="invitation-hero" class="section hero-section no-print" data-ambient="hero" aria-labelledby="invitation-heading">
       <div class="parallax-layer hero-watermark" data-parallax="0.08" aria-hidden="true">
         <svg class="geometric-tile" width="100%" height="100%">
           <defs>
@@ -222,6 +242,7 @@
             <div class="person-entry sr sr-d2">
               <h2 class="person-name">NISHAD</h2>
               <p class="person-lineage">Son of Mr. Kadar Pasha &amp; Mrs. Ayisha Janeera</p>
+              <p class="person-house">Mulakkal Kalppurath House</p>
             </div>
 
             <div class="conjunction-divider sr sr-d2" aria-hidden="true">
@@ -233,6 +254,7 @@
             <div class="person-entry sr sr-d3">
               <h2 class="person-name">RAFNA</h2>
               <p class="person-lineage">Daughter of Mr. Kabeer &amp; Mrs. Raseena</p>
+              <p class="person-house">Murivazhikkal House</p>
             </div>
           </div>
 
@@ -247,8 +269,14 @@
 
           <div class="hero-summary sr sr-d4">
             <p class="hero-date">Thursday, 7 January 2027</p>
-            <p class="hero-time">11:00 AM to 3:00 PM</p>
-            <p class="hero-venue-name">TKH Auditorium</p>
+            <p class="hero-time">11:00 AM to 2:30 PM</p>
+            <p class="hero-venue-name location-inline-row">
+              <svg class="location-pin-inline" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <span>TKH Auditorium</span>
+            </p>
             <p class="hero-venue-area">B.P. Angadi, Kattachira</p>
           </div>
         </div>
@@ -265,7 +293,7 @@
     </div>
 
     <!-- 4. QURANIC VERSE -->
-    <section id="quran-verse" class="section verse-section no-print" aria-labelledby="verse-heading">
+    <section id="quran-verse" class="section verse-section no-print" data-ambient="verse" aria-labelledby="verse-heading">
       <div class="parallax-layer verse-ambient" data-parallax="-0.07" aria-hidden="true"></div>
 
       <div class="container">
@@ -303,7 +331,7 @@
     </div>
 
     <!-- 5. WEDDING COUNTDOWN -->
-    <section id="countdown" class="section countdown-section no-print" aria-labelledby="countdown-heading">
+    <section id="countdown" class="section countdown-section no-print" data-ambient="countdown" aria-labelledby="countdown-heading">
       <div class="parallax-layer countdown-watermark" data-parallax="0.06" aria-hidden="true">
         <svg class="geometric-tile" width="100%" height="100%">
           <defs>
@@ -371,34 +399,10 @@
       </div>
     </div>
 
-    <!-- 6. OUR BEAUTIFUL MOMENTS (PHOTO GALLERY) -->
-    <section id="gallery" class="section gallery-section gallery-section--emerald no-print" aria-labelledby="gallery-heading">
+    <!-- 6. CLOSING BLESSING / HEARTFELT MESSAGE -->
+    <section id="closing-blessing" class="section blessing-section no-print" data-ambient="blessing" aria-labelledby="blessing-heading">
       <div class="parallax-layer verse-ambient" data-parallax="-0.05" aria-hidden="true"></div>
 
-      <div class="container">
-        <header class="section-header section-header--dark sr">
-          <p class="section-eyebrow">Cherished Memories</p>
-          <h2 id="gallery-heading" class="section-title">Our Beautiful Moments</h2>
-          <p class="gallery-subtitle">A glimpse of the moments that make this journey special.</p>
-          <div class="section-title-rule" aria-hidden="true"></div>
-        </header>
-
-        <!-- Populated from GALLERY_ITEMS in js/main.js -->
-        <div id="gallery-grid" class="gallery-grid"></div>
-      </div>
-    </section>
-
-    <!-- Smooth Emerald -> Ivory Transition Bridge -->
-    <div class="section-bridge section-bridge--to-ivory no-print" aria-hidden="true">
-      <div class="ornament-bridge sr-fade">
-        <span class="ornament-bridge-line"></span>
-        <span class="ornament-bridge-star">&#10022;</span>
-        <span class="ornament-bridge-line ornament-bridge-line--right"></span>
-      </div>
-    </div>
-
-    <!-- 7. CLOSING BLESSING / HEARTFELT MESSAGE -->
-    <section id="closing-blessing" class="section blessing-section no-print" aria-labelledby="blessing-heading">
       <div class="container">
         <div class="blessing-card sr">
           <div class="blessing-ornament" aria-hidden="true">
@@ -421,8 +425,17 @@
       </div>
     </section>
 
-    <!-- 8. WEDDING EVENT DETAILS (WITH PRINTABLE INVITATION CARD) -->
-    <section id="event-details" class="section details-section" aria-labelledby="details-heading">
+    <!-- Smooth Emerald -> Ivory Transition Bridge -->
+    <div class="section-bridge section-bridge--to-ivory no-print" aria-hidden="true">
+      <div class="ornament-bridge sr-fade">
+        <span class="ornament-bridge-line"></span>
+        <span class="ornament-bridge-star">&#10022;</span>
+        <span class="ornament-bridge-line ornament-bridge-line--right"></span>
+      </div>
+    </div>
+
+    <!-- 7. WEDDING EVENT DETAILS (WITH PRINTABLE INVITATION CARD) -->
+    <section id="event-details" class="section details-section" data-ambient="details" aria-labelledby="details-heading">
       <div class="container">
         <header class="section-header no-print sr">
           <p class="section-eyebrow">Celebration</p>
@@ -452,7 +465,7 @@
               </svg>
             </div>
             <h3 class="detail-label">Time</h3>
-            <p class="detail-primary">11:00 AM to 3:00 PM</p>
+            <p class="detail-primary">11:00 AM to 2:30 PM</p>
           </article>
         </div>
 
@@ -472,16 +485,24 @@
             <div class="keepsake-couple">
               <h3 class="keepsake-name">NISHAD</h3>
               <p class="keepsake-parents">Son of Mr. Kadar Pasha &amp; Mrs. Ayisha Janeera</p>
+              <p class="keepsake-house">Mulakkal Kalppurath House</p>
               <p class="keepsake-and">AND</p>
               <h3 class="keepsake-name">RAFNA</h3>
               <p class="keepsake-parents">Daughter of Mr. Kabeer &amp; Mrs. Raseena</p>
+              <p class="keepsake-house">Murivazhikkal House</p>
             </div>
 
             <div class="keepsake-rule" aria-hidden="true"></div>
 
             <div class="keepsake-meta">
-              <p class="keepsake-datetime">Thursday, 7 January 2027 &bull; 11:00 AM to 3:00 PM</p>
-              <p class="keepsake-venue">TKH Auditorium, B.P. Angadi, Kattachira</p>
+              <p class="keepsake-datetime">Thursday, 7 January 2027 &bull; 11:00 AM to 2:30 PM</p>
+              <p class="keepsake-venue location-inline-row">
+                <svg class="location-pin-inline" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+                <span>TKH Auditorium, B.P. Angadi, Kattachira</span>
+              </p>
             </div>
           </div>
         </article>
@@ -507,8 +528,8 @@
       </div>
     </div>
 
-    <!-- 9. VENUE AND INTERACTIVE GOOGLE MAP -->
-    <section id="venue" class="section venue-section no-print" aria-labelledby="venue-heading">
+    <!-- 8. VENUE AND INTERACTIVE GOOGLE MAP -->
+    <section id="venue" class="section venue-section no-print" data-ambient="venue" aria-labelledby="venue-heading">
       <div class="parallax-layer verse-ambient" data-parallax="-0.06" aria-hidden="true"></div>
 
       <div class="container">
@@ -529,7 +550,13 @@
 
             <p class="venue-eyebrow">Ceremony Venue</p>
             <h3 class="venue-name">TKH Auditorium</h3>
-            <p class="venue-address">B.P. Angadi, Kattachira</p>
+            <p class="venue-address location-inline-row">
+              <svg class="location-pin-inline location-pin-inline--light" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <span>B.P. Angadi, Kattachira</span>
+            </p>
 
             <div class="venue-divider" aria-hidden="true">
               <span class="ornament-bridge-line"></span>
@@ -573,8 +600,8 @@
       </div>
     </section>
 
-    <!-- 10. FINAL FOOTER -->
-    <footer class="site-footer no-print">
+    <!-- 9. FINAL FOOTER -->
+    <footer class="site-footer no-print" data-ambient="footer">
       <div class="container sr-fade">
         <div class="footer-ornament" aria-hidden="true">
           <svg viewBox="0 0 140 28" class="footer-ornament-svg">
@@ -588,51 +615,18 @@
         <p class="footer-inshaallah">InshaAllah</p>
         <p class="footer-names">Nishad &amp; Rafna</p>
         <p class="footer-text">Thursday, 7 January 2027</p>
+
+        <div class="footer-contact">
+          <p class="footer-contact-label">Contact</p>
+          <a class="footer-contact-link" href="tel:+917356817807" aria-label="Call 7356817807">
+            <svg class="footer-contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>7356817807</span>
+          </a>
+        </div>
       </div>
     </footer>
   </main>
-
-  <!-- Full-Screen Photo Lightbox -->
-  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo Lightbox">
-    <div class="lightbox-inner">
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo viewer">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </button>
-
-      <button id="lightbox-prev" class="lightbox-nav lightbox-nav--prev" type="button" aria-label="Previous photograph">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="15 6 9 12 15 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-
-      <div id="lightbox-stage" class="lightbox-stage">
-        <img id="lightbox-img" class="lightbox-img" alt="" hidden>
-        <div id="lightbox-slot-preview" class="lightbox-slot-preview" hidden>
-          <div class="lightbox-slot-frame">
-            <svg class="lightbox-slot-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <polygon points="24,4 29,19 44,24 29,29 24,44 19,29 4,24 19,19" fill="none" stroke="currentColor" stroke-width="1.2"/>
-              <circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
-            <p id="lightbox-slot-label" class="lightbox-slot-label"></p>
-            <p id="lightbox-slot-hint" class="lightbox-slot-hint"></p>
-          </div>
-        </div>
-      </div>
-
-      <button id="lightbox-next" class="lightbox-nav lightbox-nav--next" type="button" aria-label="Next photograph">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="9 6 15 12 9 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-
-      <div class="lightbox-meta">
-        <p id="lightbox-caption" class="lightbox-caption"></p>
-        <p id="lightbox-counter" class="lightbox-counter"></p>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
